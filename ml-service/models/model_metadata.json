@@ -1,0 +1,36 @@
+{
+  "model_name": "LogisticRegression",
+  "classes": [
+    "Data Science",
+    "Database Administrator",
+    "DevOps Engineer",
+    "Machine Learning",
+    "Software Developer",
+    "Web Developer"
+  ],
+  "num_classes": 6,
+  "train_samples": 24,
+  "test_samples": 6,
+  "test_accuracy": 1.0,
+  "macro_precision": 1.0,
+  "macro_recall": 1.0,
+  "macro_f1": 1.0,
+  "weighted_precision": 1.0,
+  "weighted_recall": 1.0,
+  "weighted_f1": 1.0,
+  "comparison": {
+    "logistic_regression": {
+      "accuracy": 1.0,
+      "weighted_f1": 1.0
+    },
+    "linear_svm": {
+      "accuracy": 1.0,
+      "weighted_f1": 1.0
+    }
+  },
+  "is_synthetic_training": true,
+  "pipeline_components": [
+    "TfidfVectorizer",
+    "LogisticRegression"
+  ]
+}

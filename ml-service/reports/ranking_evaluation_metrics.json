@@ -1,0 +1,83 @@
+{
+  "benchmark_metadata": {
+    "num_queries": 3,
+    "num_jobs": 6,
+    "relevance_scale": "0 = Irrelevant, 1 = Partially Relevant, 2 = Highly Relevant",
+    "semantic_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "weights": {
+      "semantic_weight": 0.6,
+      "skill_weight": 0.4
+    },
+    "limitations": "Evaluated on a small, curated set of 3 queries and 6 jobs. Useful for regression testing and interface verification, but not statistically representative of all employment domains."
+  },
+  "aggregate_metrics": {
+    "mean_precision_at_5": 0.5333,
+    "mean_recall_at_5": 1.0,
+    "mean_ndcg_at_5": 1.0
+  },
+  "query_details": [
+    {
+      "query_id": "q1_fullstack",
+      "resume_title": "Full Stack Web Developer",
+      "ranked_ids": [
+        "job_1",
+        "job_5",
+        "job_6",
+        "job_4",
+        "job_2"
+      ],
+      "relevance_vector": [
+        2,
+        1,
+        1,
+        0,
+        0
+      ],
+      "precision_at_5": 0.6,
+      "recall_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "query_id": "q2_data_scientist",
+      "resume_title": "Data Scientist",
+      "ranked_ids": [
+        "job_3",
+        "job_6",
+        "job_1",
+        "job_4",
+        "job_2"
+      ],
+      "relevance_vector": [
+        2,
+        1,
+        0,
+        0,
+        0
+      ],
+      "precision_at_5": 0.4,
+      "recall_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "query_id": "q3_devops",
+      "resume_title": "DevOps & Cloud Engineer",
+      "ranked_ids": [
+        "job_4",
+        "job_2",
+        "job_1",
+        "job_5",
+        "job_3"
+      ],
+      "relevance_vector": [
+        2,
+        1,
+        1,
+        0,
+        0
+      ],
+      "precision_at_5": 0.6,
+      "recall_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    }
+  ]
+}
