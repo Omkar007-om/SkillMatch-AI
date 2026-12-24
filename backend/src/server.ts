@@ -5,10 +5,14 @@ import rateLimit from 'express-rate-limit';
 import path from 'path';
 import { env } from './config/env';
 import { connectDB } from './config/db';
+import { ensureDemoSeeded } from './utils/seed';
 import apiRouter from './routes';
 import { errorHandler } from './middleware/errorHandler';
 
 export const app = express();
+
+// Trust reverse proxy headers (required behind Render / Nginx for express-rate-limit)
+app.set('trust proxy', 1);
 
 // Security Headers
 app.use(
@@ -23,7 +27,15 @@ app.use(
   cors({
     origin: (origin, callback) => {
       // Allow requests with no origin (like mobile apps, curl, postman) or matched allowed origins
-      if (!origin || origins.includes(origin) || origin.startsWith('http://localhost:')) {
+      if (
+        !origin ||
+        origins.includes(origin) ||
+        origin.startsWith('http://localhost:') ||
+        origin.startsWith('http://127.0.0.1:') ||
+        (process.env.ALLOW_RENDER_ORIGINS === 'true' &&
+          origin.startsWith('https://') &&
+          origin.endsWith('.onrender.com'))
+      ) {
         callback(null, true);
       } else {
         callback(new Error('Blocked by CORS policy'));
@@ -72,7 +84,10 @@ app.use(errorHandler);
 
 // Start server function
 export async function startServer() {
-  await connectDB();
+  const dbConnected = await connectDB();
+  if (dbConnected) {
+    await ensureDemoSeeded();
+  }
 
   const server = app.listen(env.PORT, () => {
     console.log(`=======================================================`);

@@ -9,7 +9,7 @@ class Settings:
     PROJECT_NAME: str = "SkillMatch AI ML Service"
     VERSION: str = "1.0.0"
     HOST: str = os.getenv("ML_HOST", "0.0.0.0")
-    PORT: int = int(os.getenv("ML_PORT", "8000"))
+    PORT: int = int(os.getenv("PORT", os.getenv("ML_PORT", "8000")))
     MODELS_DIR: str = os.getenv("ML_MODEL_DIR", "models")
     REPORTS_DIR: str = os.getenv("ML_REPORTS_DIR", "reports")
     EMBEDDING_MODEL_NAME: str = os.getenv("EMBEDDING_MODEL_NAME", "sentence-transformers/all-MiniLM-L6-v2")
